@@ -1,0 +1,32 @@
+[
+  {
+    "question": "How do we agree the cost?",
+    "answer": "[PLACEHOLDER: how you agree it before any work starts, without figures]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "What will I receive?",
+    "answer": "[PLACEHOLDER: for example a report, copies of records, translations]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "How long will it take?",
+    "answer": "[PLACEHOLDER: a normal range, and what makes it longer]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "What if you find nothing?",
+    "answer": "[PLACEHOLDER: say it plainly: what the client pays and what they still get]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "What do you need from me to start?",
+    "answer": "[PLACEHOLDER: the minimum, for example a name and a town]",
+    "isOnHomePage": false
+  },
+  {
+    "question": "Can you research in other towns?",
+    "answer": "[PLACEHOLDER: your answer]",
+    "isOnHomePage": false
+  }
+]

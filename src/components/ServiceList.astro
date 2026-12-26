@@ -1,0 +1,74 @@
+---
+import { getPage } from "../content-queries.ts";
+import type { Language } from "../i18n/languages.ts";
+import { linkTo } from "../i18n/links.ts";
+import { servicePageIds } from "../i18n/routes.ts";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const services = await Promise.all(
+  servicePageIds.map(async (pageId) => {
+    const { data } = await getPage(language, pageId);
+    return { ...data, path: linkTo(language, pageId) };
+  }),
+);
+---
+
+<ul role="list">
+  {services.map(({ heading, intro, listDetails = [], path }) => (
+    <li>
+      <h3>
+        <a href={path}>{heading}</a>
+      </h3>
+      <p>{intro}</p>
+      {listDetails.map((detail) => (
+        <p>{detail}</p>
+      ))}
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem var(--column-gap);
+    margin-block: 3.5rem 3rem;
+    padding: 0;
+    list-style: none;
+  }
+  h3 {
+    font-size: 1.625rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  p {
+    margin-block-start: 0.75rem;
+    color: var(--color-headstone);
+  }
+  /* Most clients come for the first service. */
+  li:first-child {
+    grid-row: span 3;
+  }
+  li:first-child h3 {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    line-height: 1.1;
+  }
+  li:first-child p {
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 52rem) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+      margin-block: 2.5rem;
+    }
+    li:first-child {
+      grid-row: auto;
+    }
+  }
+</style>

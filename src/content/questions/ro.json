@@ -1,0 +1,32 @@
+[
+  {
+    "question": "Cum stabilim costul?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "Ce voi primi?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "Cât durează?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "Ce se întâmplă dacă nu găsiți nimic?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "De ce aveți nevoie ca să începeți?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": false
+  },
+  {
+    "question": "Puteți cerceta și în alte localități?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": false
+  }
+]

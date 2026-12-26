@@ -1,0 +1,77 @@
+---
+import { UMAMI_WEBSITE_ID } from "astro:env/client";
+import { getImage } from "astro:assets";
+import collage from "../../sigis_background.jpeg";
+import {
+  defaultLanguage,
+  languageCodes,
+  type Language,
+} from "../i18n/languages.ts";
+import { pathFor, type PageId } from "../i18n/routes.ts";
+import { isLaunched, siteName, siteUrl } from "../site.ts";
+
+interface Props {
+  language: Language;
+  pageId?: PageId | undefined;
+  title: string;
+  description?: string | undefined;
+}
+
+const { language, pageId, title, description } = Astro.props;
+const absolute = (path: string) => new URL(path, siteUrl).href;
+const sharingPicture = await getImage({
+  src: collage,
+  width: 1200,
+  format: "jpeg",
+});
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{`${title} | ${siteName}`}</title>
+{description && <meta name="description" content={description} />}
+{!(isLaunched && pageId) && <meta name="robots" content="noindex" />}
+<link
+  rel="icon"
+  href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`}
+  type="image/svg+xml"
+/>
+{pageId && (
+  <>
+    <link rel="canonical" href={absolute(pathFor(language, pageId))} />
+    {languageCodes.map((code) => (
+      <link
+        rel="alternate"
+        hreflang={code}
+        href={absolute(pathFor(code, pageId))}
+      />
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={absolute(pathFor(defaultLanguage, pageId))}
+    />
+    <meta property="og:url" content={absolute(pathFor(language, pageId))} />
+  </>
+)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:image" content={absolute(sharingPicture.src)} />
+<noscript>
+  <style>
+    html form.needs-script {
+      display: none;
+    }
+  </style>
+</noscript>
+{isLaunched && UMAMI_WEBSITE_ID && (
+  <script
+    is:inline
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id={UMAMI_WEBSITE_ID}
+    data-domains={new URL(siteUrl).hostname}
+  />
+)}

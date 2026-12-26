@@ -1,0 +1,44 @@
+---
+import { BOOKING_URL } from "astro:env/client";
+import type { FormId } from "../forms/definitions.ts";
+import { labelsFor } from "../i18n/labels.ts";
+import type { Language } from "../i18n/languages.ts";
+import MessageForm from "./MessageForm.astro";
+
+interface Props {
+  language: Language;
+  formId: FormId;
+}
+
+const { language, formId } = Astro.props;
+const labels = labelsFor(language);
+const { heading, intro } = labels.forms[formId];
+const bookingUrl = formId === "review" ? undefined : BOOKING_URL;
+---
+
+<section id="form" class="section">
+  <div class="container two-columns">
+    <div>
+      <h2>{heading}</h2>
+      <p>{intro}</p>
+      {bookingUrl && (
+        <p>
+          {labels.booking.question}
+          <a href={bookingUrl} data-umami-event="booking-open">
+            {labels.booking.link}
+          </a>
+        </p>
+      )}
+    </div>
+    <MessageForm {language} {formId} />
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--color-postcard);
+  }
+  p {
+    margin-block-start: 1rem;
+  }
+</style>

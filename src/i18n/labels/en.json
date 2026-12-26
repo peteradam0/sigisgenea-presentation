@@ -1,0 +1,98 @@
+{
+  "skipToContent": "Skip to content",
+  "menu": "Menu",
+  "mainNavigation": "Main",
+  "languageNavigation": "Language",
+  "navigation": {
+    "home": "Home",
+    "services": "Services",
+    "how-it-works": "How it works",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "privacy": "Privacy"
+  },
+  "languageSuggestion": {
+    "text": "This page is also available in English.",
+    "link": "Read it in English",
+    "dismiss": "No, thank you"
+  },
+  "services": {
+    "heading": "What I can research for you",
+    "townsHeading": "Towns I cover",
+    "townsIntro": "Each with its nearby villages. If your town is not listed, please ask.",
+    "townsLink": "See the towns I cover"
+  },
+  "reviews": {
+    "heading": "What clients say",
+    "invitation": "Have I done research for you?",
+    "link": "Write a review",
+    "howChecked": "I publish reviews only from people I have worked for, in their own words and with their permission.",
+    "translated": "Translated",
+    "anonymous": "A client"
+  },
+  "contactCall": {
+    "text": "The first consultation is free, by video or email. I reply by the next working day.",
+    "button": "Start with a name"
+  },
+  "booking": {
+    "question": "Would you rather talk first?",
+    "link": "Book a free video consultation"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has moved.",
+    "link": "Go to the home page"
+  },
+  "forms": {
+    "required": "required",
+    "send": "Send",
+    "sending": "Sending…",
+    "writeInstead": "You can also write to",
+    "failure": "Your message was not sent. What you typed is still here. Please try again, or write to",
+    "errors": {
+      "required": "Please fill in this field.",
+      "invalidEmail": "Please check the email address, for example name@example.com.",
+      "tooLong": "This text is too long. Please shorten it."
+    },
+    "enquiry": {
+      "heading": "Who are you looking for?",
+      "intro": "Write what you know. A guess is fine, and you can leave gaps.",
+      "success": "Thank you. Your message has arrived. I reply by the next working day.",
+      "fields": {
+        "person": "Their name, in any spelling",
+        "placeAndYear": "Town and year, if you know them",
+        "details": "What else do you know?",
+        "referral": "How did you hear about us?",
+        "email": "Your email address"
+      }
+    },
+    "probate-enquiry": {
+      "heading": "Tell me about the case",
+      "intro": "Please do not send confidential documents or full case files in this first message.",
+      "success": "Thank you. Your enquiry has arrived. I reply by the next working day.",
+      "fields": {
+        "name": "Your name",
+        "company": "Law firm or company",
+        "country": "Country",
+        "email": "Your email address",
+        "proofNeeded": "What needs to be proved?",
+        "deadline": "Deadline, if there is one",
+        "referral": "How did you hear about us?"
+      }
+    },
+    "review": {
+      "heading": "Your review",
+      "intro": "Please do not name relatives who are still living.",
+      "success": "Thank you. Your review has arrived. I read every review before it is published.",
+      "fields": {
+        "reviewText": "What were you looking for, and how did the work go?",
+        "service": "Which service was it?",
+        "displayName": "Name to show with it: full name, initials, or leave it empty",
+        "country": "Country to show with it, if you wish",
+        "email": "Your email address (never published)",
+        "mayPublish": "You may publish this review and the name above on this website"
+      }
+    }
+  }
+}

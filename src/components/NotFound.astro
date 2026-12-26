@@ -1,0 +1,29 @@
+---
+import { labelsFor } from "../i18n/labels.ts";
+import type { Language } from "../i18n/languages.ts";
+import { linkTo } from "../i18n/links.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { title, text, link } = labelsFor(language).notFound;
+---
+
+<BaseLayout {language} {title}>
+  <div class="container section">
+    <h1>{title}</h1>
+    <p>{text}</p>
+    <a class="button" href={linkTo(language, "home")}>
+      {link}
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  p {
+    margin-block: 1rem 2rem;
+  }
+</style>

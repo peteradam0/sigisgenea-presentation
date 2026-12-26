@@ -1,0 +1,98 @@
+{
+  "skipToContent": "Sari la conținut",
+  "menu": "Meniu",
+  "mainNavigation": "Principal",
+  "languageNavigation": "Limbă",
+  "navigation": {
+    "home": "Acasă",
+    "services": "Servicii",
+    "how-it-works": "Cum lucrez",
+    "about": "Despre mine",
+    "faq": "Întrebări",
+    "contact": "Contact",
+    "privacy": "Confidențialitate"
+  },
+  "languageSuggestion": {
+    "text": "Această pagină există și în română.",
+    "link": "Citește în română",
+    "dismiss": "Nu, mulțumesc"
+  },
+  "services": {
+    "heading": "Ce pot cerceta pentru dumneavoastră",
+    "townsHeading": "Orașele în care cercetez",
+    "townsIntro": "Fiecare împreună cu satele din apropiere. Dacă localitatea căutată nu apare în listă, întrebați-mă.",
+    "townsLink": "Vezi orașele în care cercetez"
+  },
+  "reviews": {
+    "heading": "Ce spun clienții",
+    "invitation": "Am făcut o cercetare pentru dumneavoastră?",
+    "link": "Scrieți o părere",
+    "howChecked": "Public doar păreri ale persoanelor pentru care am lucrat, în cuvintele lor și cu acordul lor.",
+    "translated": "Tradus",
+    "anonymous": "Un client"
+  },
+  "contactCall": {
+    "text": "Prima consultație este gratuită, prin video sau e-mail. Răspund până în următoarea zi lucrătoare.",
+    "button": "Începeți cu un nume"
+  },
+  "booking": {
+    "question": "Preferați să vorbim mai întâi?",
+    "link": "Programați o consultație video gratuită"
+  },
+  "notFound": {
+    "title": "Pagina nu a fost găsită",
+    "text": "Această pagină nu există sau a fost mutată.",
+    "link": "Mergeți la pagina principală"
+  },
+  "forms": {
+    "required": "obligatoriu",
+    "send": "Trimiteți",
+    "sending": "Se trimite…",
+    "writeInstead": "Puteți scrie și la",
+    "failure": "Mesajul nu a fost trimis. Ce ați scris a rămas aici. Încercați din nou sau scrieți la",
+    "errors": {
+      "required": "Vă rugăm să completați acest câmp.",
+      "invalidEmail": "Verificați adresa de e-mail, de exemplu nume@example.com.",
+      "tooLong": "Textul este prea lung. Vă rugăm să îl scurtați."
+    },
+    "enquiry": {
+      "heading": "Pe cine căutați?",
+      "intro": "Scrieți ce știți. O presupunere este suficientă și puteți lăsa câmpuri goale.",
+      "success": "Vă mulțumesc. Mesajul a ajuns. Răspund până în următoarea zi lucrătoare.",
+      "fields": {
+        "person": "Numele, scris în orice fel",
+        "placeAndYear": "Localitatea și anul, dacă le știți",
+        "details": "Ce altceva știți?",
+        "referral": "Cum ați aflat de noi?",
+        "email": "Adresa dumneavoastră de e-mail"
+      }
+    },
+    "probate-enquiry": {
+      "heading": "Descrieți cazul",
+      "intro": "Vă rugăm să nu trimiteți documente confidențiale sau dosare complete în acest prim mesaj.",
+      "success": "Vă mulțumesc. Solicitarea a ajuns. Răspund până în următoarea zi lucrătoare.",
+      "fields": {
+        "name": "Numele dumneavoastră",
+        "company": "Cabinet de avocatură sau companie",
+        "country": "Țara",
+        "email": "Adresa dumneavoastră de e-mail",
+        "proofNeeded": "Ce trebuie dovedit?",
+        "deadline": "Termenul, dacă există",
+        "referral": "Cum ați aflat de noi?"
+      }
+    },
+    "review": {
+      "heading": "Părerea dumneavoastră",
+      "intro": "Vă rugăm să nu numiți rude aflate în viață.",
+      "success": "Vă mulțumesc. Părerea a ajuns. Citesc fiecare părere înainte de publicare.",
+      "fields": {
+        "reviewText": "Ce căutați și cum a decurs cercetarea?",
+        "service": "Despre ce serviciu este vorba?",
+        "displayName": "Numele afișat: nume complet, inițiale sau lăsați gol",
+        "country": "Țara afișată, dacă doriți",
+        "email": "Adresa dumneavoastră de e-mail (nu se publică)",
+        "mayPublish": "Puteți publica această părere și numele de mai sus pe acest site"
+      }
+    }
+  }
+}

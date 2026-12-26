@@ -1,0 +1,115 @@
+---
+import { Picture } from "astro:assets";
+import collage from "../../sigis_background.jpeg";
+import { labelsFor } from "../i18n/labels.ts";
+import type { Language } from "../i18n/languages.ts";
+import { siteName } from "../site.ts";
+import SiteHeader from "./SiteHeader.astro";
+
+interface Props {
+  language: Language;
+  heading: string;
+  intro: string | undefined;
+}
+
+const { language, heading, intro } = Astro.props;
+---
+
+<div class="opening">
+  <Picture
+    src={collage}
+    formats={["avif", "webp"]}
+    widths={[960, 1280, 1920]}
+    sizes="(max-width: 52rem) 264vw, max(100vw, 160svh)"
+    alt={siteName}
+    loading="eager"
+    fetchpriority="high"
+    class="opening-picture"
+  />
+  <SiteHeader {language} pageId="home" isOverPicture />
+  <div class="container opening-text">
+    <h1>{heading}</h1>
+    <p>{intro}</p>
+    <a class="button" href="#form">
+      {labelsFor(language).contactCall.button}
+    </a>
+  </div>
+</div>
+
+<style>
+  .opening {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100svh;
+    background: var(--color-card-mount);
+    color: var(--color-paper);
+  }
+  /* Leaves room for the language offer, so the button stays on the first screen. */
+  :global(.language-suggestion:not([hidden])) ~ .opening {
+    min-height: calc(100svh - 4rem);
+  }
+  .opening > :global(picture) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .opening-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .opening::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(var(--color-shade), var(--color-shade-none) 11rem),
+      linear-gradient(
+        to top,
+        var(--color-shade) 9rem,
+        var(--color-shade-soft) 14rem,
+        var(--color-shade-none) 18rem
+      );
+  }
+  .opening-text {
+    padding-block-end: 2.5rem;
+    text-align: center;
+  }
+  p {
+    margin-block: 0.6rem 1.25rem;
+    font-size: 1.25rem;
+  }
+
+  @media (max-width: 52rem) {
+    /* The picture is sized so the whole logo fits; the text sits below it. */
+    .opening {
+      --picture-height: 165vw;
+      min-height: 0;
+    }
+    :global(.language-suggestion:not([hidden])) ~ .opening {
+      min-height: 0;
+    }
+    .opening-picture {
+      inset-block-end: auto;
+      height: var(--picture-height);
+    }
+    .opening::before {
+      inset-block-end: auto;
+      height: var(--picture-height);
+      background: linear-gradient(
+        to top,
+        var(--color-card-mount),
+        var(--color-shade-none) 9rem
+      );
+    }
+    .opening-text {
+      margin-block-start: calc(var(--picture-height) - 11rem);
+    }
+  }
+</style>

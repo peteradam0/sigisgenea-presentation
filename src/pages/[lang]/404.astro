@@ -1,0 +1,13 @@
+---
+import NotFound from "../../components/NotFound.astro";
+import { languageCodes } from "../../i18n/languages.ts";
+
+export function getStaticPaths() {
+  return languageCodes.map((lang) => ({
+    params: { lang },
+    props: { language: lang },
+  }));
+}
+---
+
+<NotFound language={Astro.props.language} />

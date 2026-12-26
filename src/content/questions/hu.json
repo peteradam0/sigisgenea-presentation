@@ -1,0 +1,32 @@
+[
+  {
+    "question": "Hogyan állapodunk meg a költségről?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "Mit kapok kézhez?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "Mennyi ideig tart?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "Mi van, ha nem talál semmit?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "Mire van szüksége a kezdéshez?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": false
+  },
+  {
+    "question": "Más településeken is tud kutatni?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": false
+  }
+]

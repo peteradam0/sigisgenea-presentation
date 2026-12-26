@@ -1,0 +1,32 @@
+[
+  {
+    "question": "איך מסכמים את העלות?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "מה מקבלים?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "כמה זמן זה לוקח?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "מה קורה אם לא נמצא דבר?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": true
+  },
+  {
+    "question": "מה נדרש כדי להתחיל?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": false
+  },
+  {
+    "question": "אפשר לערוך מחקר גם בערים אחרות?",
+    "answer": "[PLACEHOLDER: translate the English text]",
+    "isOnHomePage": false
+  }
+]

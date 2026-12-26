@@ -1,0 +1,76 @@
+---
+import { render } from "astro:content";
+import ClientReviews from "../../components/ClientReviews.astro";
+import FormSection from "../../components/FormSection.astro";
+import HomeOpening from "../../components/HomeOpening.astro";
+import QuestionList from "../../components/QuestionList.astro";
+import ServiceList from "../../components/ServiceList.astro";
+import {
+  getPage,
+  getPublishedReviews,
+  getQuestions,
+} from "../../content-queries.ts";
+import { labelsFor } from "../../i18n/labels.ts";
+import { languageCodes } from "../../i18n/languages.ts";
+import { linkTo } from "../../i18n/links.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return languageCodes.map((lang) => ({
+    params: { lang },
+    props: { language: lang },
+  }));
+}
+
+const { language } = Astro.props;
+const labels = labelsFor(language).services;
+const page = await getPage(language, "home");
+const { title, description, heading, intro, aboutHeading, questionsHeading } =
+  page.data;
+const { Content: AboutText } = await render(page);
+const reviews = await getPublishedReviews();
+const questions = (await getQuestions(language)).filter(
+  ({ isOnHomePage }) => isOnHomePage,
+);
+---
+
+<BaseLayout {language} pageId="home" {title} {description}>
+  <HomeOpening slot="header" {language} {heading} {intro} />
+
+  <section class="container section">
+    <h2>{labels.heading}</h2>
+    <ServiceList {language} />
+    <a href={`${linkTo(language, "services")}#towns`}>{labels.townsLink}</a>
+  </section>
+
+  <section class="about section">
+    <div class="container two-columns">
+      <h2>{aboutHeading}</h2>
+      <div class="about-text">
+        <AboutText />
+      </div>
+    </div>
+  </section>
+
+  {reviews.length > 0 && <ClientReviews {language} {reviews} />}
+
+  <section class="container section two-columns">
+    <h2>{questionsHeading}</h2>
+    <QuestionList {questions} />
+  </section>
+
+  <FormSection {language} formId="enquiry" />
+</BaseLayout>
+
+<style>
+  .about {
+    background: var(--color-red-dark);
+    color: var(--color-paper);
+  }
+  .about-text {
+    font-size: 1.5rem;
+  }
+  .about-text :global(p + p) {
+    margin-block-start: 1.25rem;
+  }
+</style>

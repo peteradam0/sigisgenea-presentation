@@ -1,0 +1,455 @@
+/* Hallmark · v2.0.0 · theme: custom · idea: "The client's own records are the only decoration" · vibe: "plain, factual, archival, personal" · paper: white · accent: logo red · faces: Alegreya Sans (flared strokes like the logo), Assistant (Hebrew) · hero: full-screen collage, headline in its lower third · axes: light/humanist-sans/warm · brand: SIGIS Genealogia (supplied files) */
+/* waive 7b, 22: plain white is deliberate; every other colour is measured from the logo or the collage */
+/* Fonts */
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url(../../../src/assets/fonts/alegreya-sans-400-latin-ext.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url(../../../src/assets/fonts/alegreya-sans-400-latin.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url(../../../src/assets/fonts/alegreya-sans-700-latin-ext.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url(../../../src/assets/fonts/alegreya-sans-700-latin.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url(../../../src/assets/fonts/alegreya-sans-800-latin-ext.woff2) format("woff2");
+  font-weight: 800;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url(../../../src/assets/fonts/alegreya-sans-800-latin.woff2) format("woff2");
+  font-weight: 800;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Assistant";
+  src: url(../../../src/assets/fonts/assistant-hebrew.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+
+/* Design tokens */
+:root {
+  --color-paper: #ffffff;
+  --color-ink: #17130f;
+
+  /* Measured from the owner's pictures */
+  --color-logo-red: #bf120c;
+  --color-headstone: #6a5f55;
+  --color-postcard: #e1bba1;
+  --color-card-mount: #08080c;
+
+  /* Mixed from the measured colours */
+  --color-red-dark: color-mix(
+    in oklab,
+    var(--color-logo-red) 62%,
+    var(--color-card-mount)
+  );
+  --color-rule: color-mix(
+    in oklab,
+    var(--color-headstone) 35%,
+    var(--color-paper)
+  );
+  --color-shade: rgb(from var(--color-card-mount) r g b / 0.9);
+  --color-shade-soft: rgb(from var(--color-card-mount) r g b / 0.74);
+  --color-shade-none: rgb(from var(--color-card-mount) r g b / 0);
+
+  --font-body: "Alegreya Sans", "Assistant", Arial, sans-serif;
+  --divider: 1px solid var(--color-rule);
+  --control-radius: 4px;
+  --column-gap: 4rem;
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 1.3125rem/1.5 var(--font-body);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+h1,
+h2 {
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+}
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* Shared */
+.container {
+  width: min(100% - 2.5rem, 75rem);
+  margin-inline: auto;
+}
+.section {
+  padding-block: var(--section-space);
+}
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem var(--column-gap);
+  align-items: start;
+}
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  background: var(--color-logo-red);
+  color: var(--color-paper);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--control-radius);
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--color-red-dark);
+}
+.button:active {
+  transform: translateY(1px);
+}
+
+/* Opening screen */
+.opening {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  color: var(--color-paper);
+}
+.opening-picture {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--color-shade), var(--color-shade-none) 11rem),
+    linear-gradient(
+      to top,
+      var(--color-shade) 9rem,
+      var(--color-shade-soft) 14rem,
+      var(--color-shade-none) 18rem
+    );
+}
+.opening-text {
+  padding-block-end: 2.5rem;
+  text-align: center;
+}
+.opening-text p {
+  margin-block: 0.6rem 1.25rem;
+  font-size: 1.25rem;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: 1.25rem;
+}
+.site-menu {
+  position: static;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  width: auto;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+}
+.site-menu nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+.site-menu a {
+  padding-block: 0.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-menu a:hover,
+.site-menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+.menu-button {
+  display: none;
+}
+
+/* Starting points */
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem var(--column-gap);
+  margin-block: 3.5rem 3rem;
+}
+.services h3 {
+  font-size: 1.625rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.services p {
+  margin-block-start: 0.75rem;
+  color: var(--color-headstone);
+}
+.main-service {
+  grid-row: span 3;
+}
+.services .main-service h3 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.05;
+}
+.main-service p {
+  font-size: 1.5rem;
+}
+
+/* Client quotes */
+.client-quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem var(--column-gap);
+  margin-block-start: 3rem;
+}
+.client-quotes blockquote {
+  font-size: 1.5rem;
+}
+.client-quotes figcaption {
+  margin-block-start: 1rem;
+  color: var(--color-headstone);
+}
+.section.questions-section {
+  padding-block-start: 0;
+}
+
+.review-invitation {
+  margin-block-start: 3rem;
+}
+
+/* About */
+.about {
+  background: var(--color-red-dark);
+  color: var(--color-paper);
+}
+.about-text {
+  font-size: 1.5rem;
+  line-height: 1.55;
+}
+.about-text p + p {
+  margin-block-start: 1.25rem;
+}
+
+/* Questions */
+.questions div {
+  padding-block: 1.5rem;
+  border-block-end: var(--divider);
+}
+.questions div:first-child {
+  padding-block-start: 0;
+}
+.questions dt {
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+.questions dd {
+  margin-block-start: 0.35rem;
+  color: var(--color-headstone);
+}
+
+/* Enquiry */
+.enquiry {
+  background: var(--color-postcard);
+}
+.enquiry p {
+  margin-block-start: 1rem;
+}
+.enquiry-form {
+  display: grid;
+  gap: 1.25rem;
+}
+.enquiry-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+.enquiry-form input,
+.enquiry-form textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  background: var(--color-paper);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid var(--color-headstone);
+  border-radius: var(--control-radius);
+}
+.enquiry-form textarea {
+  resize: vertical;
+}
+.enquiry-form .button {
+  justify-self: start;
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: 2rem;
+}
+.site-footer img {
+  display: block;
+  width: 7rem;
+  height: auto;
+  margin-inline-end: auto;
+}
+
+/* Small screens */
+@media (max-width: 52rem) {
+  /* The picture is sized so the whole logo fits; the text sits below it. */
+  .opening {
+    --picture-height: 165vw;
+    min-height: 0;
+    background: var(--color-card-mount);
+  }
+  .opening-picture {
+    inset-block-end: auto;
+    height: var(--picture-height);
+  }
+  .opening::before {
+    inset-block-end: auto;
+    height: var(--picture-height);
+    background: linear-gradient(
+      to top,
+      var(--color-card-mount),
+      var(--color-shade-none) 9rem
+    );
+  }
+  .opening-text {
+    position: relative;
+    margin-block-start: calc(var(--picture-height) - 11rem);
+  }
+  .two-columns,
+  .services,
+  .client-quotes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    margin-block: 2.5rem;
+  }
+  .main-service {
+    grid-row: auto;
+  }
+  .menu-button {
+    display: block;
+    padding: 0.6rem 1.1rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-weight: 700;
+    border: 0;
+    border-radius: var(--control-radius);
+    cursor: pointer;
+  }
+  .site-menu {
+    display: none;
+  }
+  .site-menu:popover-open {
+    position: fixed;
+    inset: 0 0 auto;
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1.5rem 1.25rem 2rem;
+    background: var(--color-red-dark);
+    color: var(--color-paper);
+  }
+  .site-menu nav:first-child {
+    display: grid;
+    font-size: 1.5rem;
+  }
+}

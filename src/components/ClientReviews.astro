@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { labelsFor } from "../i18n/labels.ts";
+import type { Language } from "../i18n/languages.ts";
+import { linkTo } from "../i18n/links.ts";
+
+interface Props {
+  language: Language;
+  reviews: CollectionEntry<"reviews">["data"][];
+}
+
+const { language, reviews } = Astro.props;
+const labels = labelsFor(language).reviews;
+const captionOf = (review: Props["reviews"][number]) =>
+  [
+    review.displayName ?? labels.anonymous,
+    review.country,
+    review.originalLanguage !== language && labels.translated,
+  ]
+    .filter(Boolean)
+    .join(", ");
+---
+
+<section class="container section">
+  <h2>{labels.heading}</h2>
+  <div class="reviews">
+    {reviews.map((review) => (
+      <figure>
+        <blockquote>{review.text[language]}</blockquote>
+        <figcaption>{captionOf(review)}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <p>{labels.howChecked}</p>
+  <p>
+    {labels.invitation}
+    <a href={linkTo(language, "review")}>{labels.link}</a>
+  </p>
+</section>
+
+<style>
+  .reviews {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem var(--column-gap);
+    margin-block: 3rem;
+  }
+  blockquote {
+    font-size: 1.5rem;
+  }
+  figcaption {
+    margin-block-start: 1rem;
+    color: var(--color-headstone);
+  }
+
+  @media (max-width: 52rem) {
+    .reviews {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+  }
+</style>

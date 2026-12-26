@@ -1,0 +1,104 @@
+---
+import type { FieldDefinition } from "../forms/definitions.ts";
+import { maxLengthOf } from "../forms/validation.ts";
+
+interface Props {
+  field: FieldDefinition;
+  id: string;
+  label: string;
+  requiredLabel: string;
+  serviceNames: string[];
+}
+
+const { field, id, label, requiredLabel, serviceNames } = Astro.props;
+const errorId = `${id}-error`;
+const attributes = {
+  id,
+  name: field.name,
+  "aria-describedby": errorId,
+  required: field.isRequired,
+};
+const textAttributes = {
+  ...attributes,
+  maxlength: maxLengthOf(field),
+  dir: field.kind === "email" ? "ltr" : "auto",
+} as const;
+---
+
+<div class:list={["field", { "is-checkbox": field.kind === "checkbox" }]}>
+  <label for={id}>
+    {label}
+    {field.isRequired && <span class="required">({requiredLabel})</span>}
+  </label>
+  {field.kind === "textarea" && <textarea {...textAttributes} rows="4" />}
+  {field.kind === "checkbox" && (
+    <input type="checkbox" value="yes" {...attributes} />
+  )}
+  {field.kind === "service" && (
+    <select {...attributes}>
+      <option value="" />
+      {serviceNames.map((name) => (
+        <option>{name}</option>
+      ))}
+    </select>
+  )}
+  {(field.kind === "text" || field.kind === "email") && (
+    <input
+      type={field.kind}
+      autocomplete={field.autocomplete ?? "off"}
+      {...textAttributes}
+    />
+  )}
+  <p class="error" id={errorId}></p>
+</div>
+
+<style>
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .is-checkbox {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.35rem 0.75rem;
+  }
+  .is-checkbox input {
+    order: -1;
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: var(--color-logo-red);
+  }
+  .is-checkbox .error {
+    grid-column: 1 / -1;
+  }
+  label {
+    font-weight: 700;
+  }
+  .required {
+    font-weight: 400;
+  }
+  input:not([type="checkbox"]),
+  textarea,
+  select {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    background: var(--color-paper);
+    color: inherit;
+    font: inherit;
+    border: 1px solid var(--color-headstone);
+    border-radius: var(--control-radius);
+  }
+  textarea {
+    resize: vertical;
+  }
+  [aria-invalid="true"] {
+    border: 2px solid var(--color-red-dark);
+  }
+  .error {
+    color: var(--color-red-dark);
+    font-weight: 700;
+  }
+  .error:empty {
+    display: none;
+  }
+</style>

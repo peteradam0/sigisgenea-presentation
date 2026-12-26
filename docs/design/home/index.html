@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Design mockup of the SIGIS Genealogia home page."
+    />
+    <title>
+      Jewish genealogy and family history in Romania | SIGIS Genealogia
+    </title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="opening">
+      <img
+        class="opening-picture"
+        src="../../../sigis_background.jpeg"
+        width="1920"
+        height="1200"
+        alt="SIGIS Genealogia logo over old portraits, registers, a postcard and a headstone"
+      />
+      <header class="container site-header">
+        <button class="menu-button" type="button" popovertarget="site-menu">
+          Menu
+        </button>
+        <div id="site-menu" class="site-menu" popover>
+          <nav aria-label="Main">
+            <a href="#" aria-current="page">Home</a>
+            <a href="#">Services</a>
+            <a href="#">How it works</a>
+            <a href="#about">About</a>
+            <a href="#">FAQ</a>
+            <a href="#enquiry">Contact</a>
+          </nav>
+          <nav aria-label="Language">
+            <a href="#" aria-current="true" lang="en">English</a>
+            <a href="#" lang="ro">Română</a>
+            <a href="#" lang="hu">Magyar</a>
+            <a href="#" lang="he">עברית</a>
+          </nav>
+        </div>
+      </header>
+      <div class="container opening-text">
+        <h1>[Your headline, in your own words]</h1>
+        <p>Jewish genealogy, family history and heir research in Romania.</p>
+        <a class="button" href="#enquiry">Start with a name</a>
+      </div>
+    </div>
+
+    <main>
+      <section class="container section">
+        <h2>What I can research for you</h2>
+        <div class="services">
+          <article class="main-service">
+            <h3><a href="#">Jewish genealogy</a></h3>
+            <p>For families whose ancestors lived in Romania.</p>
+            <p>[What you can find, starting from a name or a town.]</p>
+            <p>
+              [What can sometimes still be found after the war, and what
+              cannot.]
+            </p>
+          </article>
+          <article>
+            <h3><a href="#">Family history from church records</a></h3>
+            <p>
+              [Registers of all the churches, and the archives you work in.]
+            </p>
+          </article>
+          <article>
+            <h3><a href="#">Finding family graves</a></h3>
+            <p>In Jewish and Christian cemeteries.</p>
+            <p>[How you search, and what the family receives.]</p>
+          </article>
+          <article>
+            <h3><a href="#">Probate genealogy and heir search</a></h3>
+            <p>
+              For law firms and probate companies abroad whose estate cases lead
+              to Romania.
+            </p>
+            <p>[What you deliver to them.]</p>
+          </article>
+        </div>
+        <a href="#">See the towns and archives I cover</a>
+      </section>
+
+      <section id="about" class="about section">
+        <div class="container two-columns">
+          <h2>[Who you are]</h2>
+          <div class="about-text">
+            <p>
+              [Write this as you would to a new client: your name, how you
+              started, and which archives you know.]
+            </p>
+            <p>[Say why you do this work.]</p>
+            <p>[Your name]</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section">
+        <h2>What clients say</h2>
+        <div class="client-quotes">
+          <figure>
+            <blockquote>
+              <p>
+                [A family’s own words: what they were looking for and how the
+                work went.]
+              </p>
+            </blockquote>
+            <figcaption>[Name or initials, country]</figcaption>
+          </figure>
+          <figure>
+            <blockquote>
+              <p>
+                [A second client’s own words, if possible about another
+                service.]
+              </p>
+            </blockquote>
+            <figcaption>[Name or initials, country]</figcaption>
+          </figure>
+        </div>
+        <p class="review-invitation">
+          Have I done research for you? <a href="#">Write a review</a>
+        </p>
+      </section>
+
+      <section class="container section two-columns questions-section">
+        <h2>Before you decide</h2>
+        <dl class="questions">
+          <div>
+            <dt>How do we agree the cost?</dt>
+            <dd>[How you agree it before any work starts. No figures.]</dd>
+          </div>
+          <div>
+            <dt>What will I receive?</dt>
+            <dd>[For example a report, copies of records, translations.]</dd>
+          </div>
+          <div>
+            <dt>How long will it take?</dt>
+            <dd>[A normal range, and what makes it longer.]</dd>
+          </div>
+          <div>
+            <dt>What if you find nothing?</dt>
+            <dd>
+              [Say it plainly: what the client pays and what they still get.]
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="enquiry" class="enquiry section">
+        <div class="container two-columns">
+          <div>
+            <h2>Who are you looking for?</h2>
+            <p>Write what you know. A guess is fine, and you can leave gaps.</p>
+            <p>
+              Would you rather talk first? <a href="#">Book a consultation</a>
+            </p>
+          </div>
+          <form class="enquiry-form" action="#enquiry" method="post">
+            <label
+              >Their name, in any spelling
+              <input name="person" autocomplete="off"
+            /></label>
+            <label
+              >Town and year, if you know them
+              <input name="place-and-year" autocomplete="off"
+            /></label>
+            <label
+              >What else do you know?
+              <textarea name="details" rows="4"></textarea>
+            </label>
+            <label
+              >Your email address
+              <input type="email" name="email" autocomplete="email" required
+            /></label>
+            <button class="button" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <img
+        src="../../../logo.svg"
+        width="513"
+        height="382"
+        alt="SIGIS Genealogia"
+      />
+      <a href="#">Facebook</a>
+      <a href="#">Privacy</a>
+    </footer>
+  </body>
+</html>

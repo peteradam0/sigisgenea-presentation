@@ -1,0 +1,98 @@
+{
+  "skipToContent": "Ugrás a tartalomra",
+  "menu": "Menü",
+  "mainNavigation": "Fő menü",
+  "languageNavigation": "Nyelv",
+  "navigation": {
+    "home": "Kezdőlap",
+    "services": "Szolgáltatások",
+    "how-it-works": "Hogyan dolgozom",
+    "about": "Rólam",
+    "faq": "Kérdések",
+    "contact": "Kapcsolat",
+    "privacy": "Adatvédelem"
+  },
+  "languageSuggestion": {
+    "text": "Ez az oldal magyarul is elérhető.",
+    "link": "Olvassa magyarul",
+    "dismiss": "Nem, köszönöm"
+  },
+  "services": {
+    "heading": "Miben segíthetek a kutatással",
+    "townsHeading": "Városok, ahol kutatok",
+    "townsIntro": "Mindegyik a környező falvakkal együtt. Ha az Ön városa nincs a listán, kérem, kérdezzen rá.",
+    "townsLink": "A városok listája"
+  },
+  "reviews": {
+    "heading": "Ügyfelek véleménye",
+    "invitation": "Kutattam már Önnek?",
+    "link": "Írjon véleményt",
+    "howChecked": "Csak olyanok véleményét teszem közzé, akiknek dolgoztam, a saját szavaikkal és az engedélyükkel.",
+    "translated": "Fordítás",
+    "anonymous": "Egy ügyfél"
+  },
+  "contactCall": {
+    "text": "Az első konzultáció ingyenes, videóhíváson vagy e-mailben. A következő munkanapig válaszolok.",
+    "button": "Kezdje egy névvel"
+  },
+  "booking": {
+    "question": "Inkább beszélne előbb?",
+    "link": "Foglaljon ingyenes videós konzultációt"
+  },
+  "notFound": {
+    "title": "Az oldal nem található",
+    "text": "Ez az oldal nem létezik, vagy áthelyeztük.",
+    "link": "Vissza a kezdőlapra"
+  },
+  "forms": {
+    "required": "kötelező",
+    "send": "Küldés",
+    "sending": "Küldés folyamatban…",
+    "writeInstead": "Írhat erre a címre is:",
+    "failure": "Az üzenetet nem sikerült elküldeni. Amit beírt, itt maradt. Próbálja újra, vagy írjon ide:",
+    "errors": {
+      "required": "Kérem, töltse ki ezt a mezőt.",
+      "invalidEmail": "Ellenőrizze az e-mail-címet, például nev@example.com.",
+      "tooLong": "A szöveg túl hosszú. Kérem, rövidítse le."
+    },
+    "enquiry": {
+      "heading": "Kit keres?",
+      "intro": "Írja le, amit tud. Egy sejtés is elég, és hagyhat üresen mezőket.",
+      "success": "Köszönöm. Az üzenete megérkezett. A következő munkanapig válaszolok.",
+      "fields": {
+        "person": "A neve, bármilyen írásmóddal",
+        "placeAndYear": "Település és év, ha tudja",
+        "details": "Mit tud még?",
+        "referral": "Hogyan talált ránk?",
+        "email": "Az Ön e-mail-címe"
+      }
+    },
+    "probate-enquiry": {
+      "heading": "Írjon az ügyről",
+      "intro": "Kérem, ebben az első üzenetben ne küldjön bizalmas iratokat vagy teljes ügyiratot.",
+      "success": "Köszönöm. A megkeresése megérkezett. A következő munkanapig válaszolok.",
+      "fields": {
+        "name": "Az Ön neve",
+        "company": "Ügyvédi iroda vagy cég",
+        "country": "Ország",
+        "email": "Az Ön e-mail-címe",
+        "proofNeeded": "Mit kell bizonyítani?",
+        "deadline": "Határidő, ha van",
+        "referral": "Hogyan talált ránk?"
+      }
+    },
+    "review": {
+      "heading": "Az Ön véleménye",
+      "intro": "Kérem, ne nevezzen meg élő rokonokat.",
+      "success": "Köszönöm. A véleménye megérkezett. Közzététel előtt minden véleményt elolvasok.",
+      "fields": {
+        "reviewText": "Mit keresett, és hogyan zajlott a kutatás?",
+        "service": "Melyik szolgáltatásról van szó?",
+        "displayName": "A megjelenő név: teljes név, monogram, vagy hagyja üresen",
+        "country": "A megjelenő ország, ha szeretné",
+        "email": "Az Ön e-mail-címe (nem jelenik meg)",
+        "mayPublish": "Hozzájárulok, hogy ez a vélemény és a fenti név megjelenjen ezen az oldalon"
+      }
+    }
+  }
+}

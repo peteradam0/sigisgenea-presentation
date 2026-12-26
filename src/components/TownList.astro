@@ -1,0 +1,50 @@
+---
+import { getTowns } from "../content-queries.ts";
+import { labelsFor } from "../i18n/labels.ts";
+import type { Language } from "../i18n/languages.ts";
+
+interface Props {
+  language: Language;
+}
+
+const labels = labelsFor(Astro.props.language).services;
+const towns = await getTowns();
+---
+
+<section id="towns" class="container section two-columns">
+  <div>
+    <h2>{labels.townsHeading}</h2>
+    <p>{labels.townsIntro}</p>
+  </div>
+  <ul role="list">
+    {towns.map(({ name, otherNames }) => (
+      <li>
+        <bdi class="town-name">{name}</bdi>
+        <bdi>{otherNames.join(", ")}</bdi>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  p {
+    margin-block-start: 1rem;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding-block: 0.6rem;
+    color: var(--color-headstone);
+    border-block-end: var(--divider);
+  }
+  .town-name {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+</style>

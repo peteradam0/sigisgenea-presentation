@@ -1,0 +1,140 @@
+---
+import logo from "../../logo.svg";
+import { labelsFor } from "../i18n/labels.ts";
+import { languageCodes, languages, type Language } from "../i18n/languages.ts";
+import { linkTo } from "../i18n/links.ts";
+import { menuPageIds, type PageId } from "../i18n/routes.ts";
+import { siteName } from "../site.ts";
+
+interface Props {
+  language: Language;
+  pageId?: PageId | undefined;
+  /** The home page's picture already contains the logo. */
+  isOverPicture?: boolean;
+}
+
+const { language, pageId, isOverPicture = false } = Astro.props;
+const labels = labelsFor(language);
+---
+
+<header class="container site-header">
+  {!isOverPicture && (
+    <a class="logo-link" href={linkTo(language, "home")}>
+      <img
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        alt={siteName}
+      />
+    </a>
+  )}
+  <button class="menu-button" type="button" popovertarget="site-menu">
+    {labels.menu}
+  </button>
+  <div id="site-menu" class="site-menu" popover>
+    <nav class="main-navigation" aria-label={labels.mainNavigation}>
+      {menuPageIds.map((id) => (
+        <a
+          href={linkTo(language, id)}
+          aria-current={id === pageId ? "page" : undefined}
+        >
+          {labels.navigation[id]}
+        </a>
+      ))}
+    </nav>
+    <nav aria-label={labels.languageNavigation}>
+      {languageCodes.map((code) => (
+        <a
+          href={linkTo(code, pageId ?? "home")}
+          lang={code}
+          hreflang={code}
+          aria-current={code === language ? "true" : undefined}
+          data-umami-event="language-change"
+        >
+          {languages[code].name}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem 2.5rem;
+    padding-block: 1.25rem;
+  }
+  .logo-link {
+    margin-inline-end: auto;
+  }
+  .logo-link img {
+    display: block;
+    width: 6rem;
+    height: auto;
+  }
+  .site-menu {
+    position: static;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    width: auto;
+    padding: 0;
+    background: none;
+    color: inherit;
+    border: 0;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  nav a {
+    padding-block: 0.4rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
+  .menu-button {
+    display: none;
+  }
+
+  @media (max-width: 64rem) {
+    .menu-button {
+      display: block;
+      padding: 0.6rem 1.1rem;
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font: inherit;
+      font-weight: 700;
+      border: 1px solid var(--color-rule);
+      border-radius: var(--control-radius);
+      cursor: pointer;
+    }
+    .site-menu {
+      display: none;
+    }
+    .site-menu:popover-open {
+      position: fixed;
+      inset: 0 0 auto;
+      display: grid;
+      gap: 1.5rem;
+      width: 100%;
+      padding: 1.5rem 1.25rem 2rem;
+      background: var(--color-red-dark);
+      color: var(--color-paper);
+    }
+    .main-navigation {
+      display: grid;
+      font-size: 1.5rem;
+    }
+  }
+</style>

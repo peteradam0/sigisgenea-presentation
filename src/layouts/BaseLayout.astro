@@ -1,0 +1,54 @@
+---
+import "../styles/global.css";
+import LanguageSuggestion from "../components/LanguageSuggestion.astro";
+import PageHead from "../components/PageHead.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { labelsFor } from "../i18n/labels.ts";
+import { languages, type Language } from "../i18n/languages.ts";
+import type { PageId } from "../i18n/routes.ts";
+
+interface Props {
+  language: Language;
+  /** Left out on pages without a fixed address, such as "not found". */
+  pageId?: PageId;
+  title: string;
+  description?: string;
+}
+
+const { language, pageId, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={language} dir={languages[language].direction}>
+  <head>
+    <PageHead {language} {pageId} {title} {description} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">
+      {labelsFor(language).skipToContent}
+    </a>
+    <LanguageSuggestion {language} pageId={pageId ?? "home"} />
+    <slot name="header">
+      <SiteHeader {language} {pageId} />
+    </slot>
+    <main id="content">
+      <slot />
+    </main>
+    <SiteFooter {language} />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 1;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-paper);
+  }
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+</style>

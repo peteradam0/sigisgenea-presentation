@@ -1,0 +1,50 @@
+[
+  {
+    "name": "București",
+    "otherNames": ["Bucharest", "Bukarest"]
+  },
+  {
+    "name": "Iași",
+    "otherNames": ["Jassy", "Jászvásár"]
+  },
+  {
+    "name": "Botoșani",
+    "otherNames": ["Botoschan"]
+  },
+  {
+    "name": "Vaslui",
+    "otherNames": []
+  },
+  {
+    "name": "Bacău",
+    "otherNames": ["Bákó"]
+  },
+  {
+    "name": "Suceava",
+    "otherNames": ["Suczawa", "Szucsáva"]
+  },
+  {
+    "name": "Sighetu Marmației",
+    "otherNames": ["Sighet", "Máramarossziget"]
+  },
+  {
+    "name": "Baia Mare",
+    "otherNames": ["Nagybánya"]
+  },
+  {
+    "name": "Satu Mare",
+    "otherNames": ["Szatmárnémeti", "Sathmar"]
+  },
+  {
+    "name": "Oradea",
+    "otherNames": ["Nagyvárad", "Großwardein"]
+  },
+  {
+    "name": "Cluj-Napoca",
+    "otherNames": ["Kolozsvár", "Klausenburg"]
+  },
+  {
+    "name": "Cernăuți",
+    "otherNames": ["Chernivtsi", "Czernowitz"]
+  }
+]

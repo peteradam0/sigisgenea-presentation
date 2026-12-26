@@ -1,0 +1,31 @@
+:root {
+  --color-paper: #ffffff;
+  --color-ink: #17130f;
+
+  /* Measured from the owner's pictures */
+  --color-logo-red: #bf120c;
+  --color-headstone: #6a5f55;
+  --color-postcard: #e1bba1;
+  --color-card-mount: #08080c;
+
+  /* Mixed from the measured colours */
+  --color-red-dark: color-mix(
+    in oklab,
+    var(--color-logo-red) 62%,
+    var(--color-card-mount)
+  );
+  --color-rule: color-mix(
+    in oklab,
+    var(--color-headstone) 35%,
+    var(--color-paper)
+  );
+  --color-shade: rgb(from var(--color-card-mount) r g b / 0.9);
+  --color-shade-soft: rgb(from var(--color-card-mount) r g b / 0.74);
+  --color-shade-none: rgb(from var(--color-card-mount) r g b / 0);
+
+  --font-body: "Alegreya Sans", "Assistant", Arial, sans-serif;
+  --divider: 1px solid var(--color-rule);
+  --control-radius: 4px;
+  --column-gap: 4rem;
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+}

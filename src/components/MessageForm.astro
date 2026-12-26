@@ -1,0 +1,91 @@
+---
+import { CONTACT_EMAIL, TURNSTILE_SITE_KEY } from "astro:env/client";
+import { getPage } from "../content-queries.ts";
+import { endpointFor, fieldsOf, type FormId } from "../forms/definitions.ts";
+import { fieldLabelsFor, labelsFor } from "../i18n/labels.ts";
+import type { Language } from "../i18n/languages.ts";
+import { servicePageIds } from "../i18n/routes.ts";
+import FormField from "./FormField.astro";
+
+interface Props {
+  language: Language;
+  formId: FormId;
+}
+
+const { language, formId } = Astro.props;
+const labels = labelsFor(language).forms;
+const fieldLabels = fieldLabelsFor(language, formId);
+const servicePages = await Promise.all(
+  servicePageIds.map((pageId) => getPage(language, pageId)),
+);
+const serviceNames = servicePages.map(({ data }) => data.heading);
+---
+
+<div>
+  <form
+    class="needs-script"
+    action={endpointFor(formId)}
+    method="post"
+    novalidate
+    data-form-id={formId}
+    data-site-key={TURNSTILE_SITE_KEY}
+    data-errors={JSON.stringify(labels.errors)}
+  >
+    {fieldsOf(formId).map((field) => (
+      <FormField
+        {field}
+        id={`${formId}-${field.name}`}
+        label={fieldLabels[field.name] ?? field.name}
+        requiredLabel={labels.required}
+        {serviceNames}
+      />
+    ))}
+    <div data-spam-check></div>
+    <button class="button" type="submit" data-sending-label={labels.sending}>
+      {labels.send}
+    </button>
+    <p class="failure" role="alert" data-failure hidden>
+      {labels.failure}
+      <a href={`mailto:${CONTACT_EMAIL}`}>
+        <bdi>{CONTACT_EMAIL}</bdi>
+      </a>
+    </p>
+  </form>
+  <p class="success" tabindex="-1" data-success hidden>
+    {labels[formId].success}
+  </p>
+  <p class="write-instead">
+    {labels.writeInstead}
+    <a href={`mailto:${CONTACT_EMAIL}`}>
+      <bdi>{CONTACT_EMAIL}</bdi>
+    </a>
+  </p>
+</div>
+
+<script>
+  import { connectForm } from "../scripts/message-form.ts";
+  document.querySelectorAll("form").forEach(connectForm);
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: 1.25rem;
+  }
+  form[hidden] {
+    display: none;
+  }
+  .button {
+    justify-self: start;
+  }
+  .failure {
+    font-weight: 700;
+  }
+  .success {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .write-instead {
+    margin-block-start: 1.25rem;
+  }
+</style>

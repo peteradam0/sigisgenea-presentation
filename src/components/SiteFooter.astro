@@ -1,0 +1,45 @@
+---
+import { CONTACT_EMAIL, FACEBOOK_URL } from "astro:env/client";
+import logo from "../../logo.svg";
+import { labelsFor } from "../i18n/labels.ts";
+import type { Language } from "../i18n/languages.ts";
+import { linkTo } from "../i18n/links.ts";
+import { siteName } from "../site.ts";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const labels = labelsFor(language);
+---
+
+<footer class="container">
+  <img src={logo.src} width={logo.width} height={logo.height} alt={siteName} />
+  <a href={`mailto:${CONTACT_EMAIL}`}>
+    <bdi>{CONTACT_EMAIL}</bdi>
+  </a>
+  {FACEBOOK_URL && (
+    <a href={FACEBOOK_URL} data-umami-event="facebook-click">
+      Facebook
+    </a>
+  )}
+  <a href={linkTo(language, "review")}>{labels.reviews.link}</a>
+  <a href={linkTo(language, "privacy")}>{labels.navigation.privacy}</a>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding-block: 2rem;
+  }
+  img {
+    display: block;
+    width: 7rem;
+    height: auto;
+    margin-inline-end: auto;
+  }
+</style>

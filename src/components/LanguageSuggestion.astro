@@ -1,0 +1,84 @@
+---
+import { labelsFor } from "../i18n/labels.ts";
+import { languageCodes, languages, type Language } from "../i18n/languages.ts";
+import { linkTo } from "../i18n/links.ts";
+import { type PageId } from "../i18n/routes.ts";
+
+interface Props {
+  language: Language;
+  pageId: PageId;
+}
+
+const { language, pageId } = Astro.props;
+const otherLanguages = languageCodes.filter((code) => code !== language);
+---
+
+{otherLanguages.map((code) => {
+  const { text, link, dismiss } = labelsFor(code).languageSuggestion;
+  return (
+    <aside
+      class="language-suggestion"
+      data-suggested-language={code}
+      lang={code}
+      dir={languages[code].direction}
+      hidden
+    >
+      <p>{text}</p>
+      <a href={linkTo(code, pageId)} data-umami-event="language-change">
+        {link}
+      </a>
+      <button type="button">{dismiss}</button>
+    </aside>
+  );
+})}
+
+{/* Runs before the page is first drawn, so the offer does not push it down. */}
+<script is:inline>
+  {
+    const dismissedKey = "language-suggestion-dismissed";
+    const offered = [...document.querySelectorAll("[data-suggested-language]")];
+    const known = [
+      document.documentElement.lang,
+      ...offered.map((element) => element.dataset.suggestedLanguage),
+    ];
+    const preferred = navigator.languages
+      .map((tag) => tag.split("-")[0])
+      .find((code) => known.includes(code));
+    const suggestion = offered.find(
+      (element) => element.dataset.suggestedLanguage === preferred,
+    );
+    if (suggestion && !localStorage.getItem(dismissedKey)) {
+      suggestion.hidden = false;
+      suggestion.querySelector("button").addEventListener("click", () => {
+        localStorage.setItem(dismissedKey, "true");
+        suggestion.hidden = true;
+      });
+    }
+  }
+</script>
+
+<style>
+  .language-suggestion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+    padding: 0.6rem 1.25rem;
+    font-size: 1.125rem;
+    border-block-end: var(--divider);
+  }
+  .language-suggestion[hidden] {
+    display: none;
+  }
+  button {
+    padding: 0.4rem 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    border: 0;
+    cursor: pointer;
+  }
+</style>
